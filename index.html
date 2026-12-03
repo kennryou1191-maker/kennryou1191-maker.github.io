@@ -369,30 +369,104 @@
         font-size: 0.85rem;
         color: var(--ink-soft);
       }
-      /* ---------- Request form (embedded) ---------- */
+      /* ---------- Request form ---------- */
       #request-form { scroll-margin-top: 16px; }
-      .form-card { padding: 22px 16px 20px; }
-      .form-card h2 { margin-left: 4px; margin-right: 4px; }
+      .form-card { padding: 22px 20px 20px; }
       .form-lead {
-        margin: 0 4px 14px;
+        margin: 0 0 14px;
         font-size: 0.88rem;
         color: var(--ink-soft);
       }
-      .form-frame-wrap {
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        overflow: hidden;
-        background: #fff;
-      }
-      .form-frame {
+      .field { margin: 0 0 16px; }
+      .field label {
         display: block;
-        width: 100%;
-        height: 1080px;
-        border: 0;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin: 0 0 6px;
       }
+      .field .req {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--pink);
+        border-radius: 999px;
+        padding: 1px 8px;
+        margin-left: 4px;
+        vertical-align: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .field .req { color: #2b211c; }
+      }
+      .field input, .field textarea {
+        width: 100%;
+        font-family: inherit;
+        font-size: 1rem;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 12px;
+        line-height: 1.5;
+      }
+      .field textarea { resize: vertical; }
+      .field input:focus, .field textarea:focus {
+        outline: none;
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px var(--orange-soft);
+      }
+      .field input.filled {
+        border-color: var(--orange);
+        background: var(--orange-soft);
+        font-weight: 700;
+      }
+      .field-hint {
+        margin: 6px 0 0;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      .submit-btn {
+        width: 100%;
+        border: 0;
+        min-height: 56px;
+        padding: 14px 20px;
+        background: linear-gradient(135deg, #f59a4e, #ec7a2e);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        border-radius: 999px;
+        box-shadow: 0 12px 26px rgba(236, 122, 46, 0.32);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .submit-btn:active { transform: scale(0.98); }
+      .submit-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+      .submit-note {
+        margin: 10px 0 0;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+      .form-success {
+        background: var(--blue-soft);
+        border-radius: 16px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .form-success .success-title {
+        margin: 0 0 6px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--blue-deep);
+      }
+      .form-success p { margin: 0 0 6px; font-size: 0.92rem; }
+      .form-success p:last-child { margin-bottom: 0; }
+      .form-success .success-when { font-weight: 700; }
       .form-fallback {
-        margin: 12px 4px 0;
-        font-size: 0.88rem;
+        margin: 14px 0 0;
+        font-size: 0.85rem;
         text-align: center;
         color: var(--ink-soft);
       }
@@ -472,18 +546,42 @@
         <h2 id="flow-heading"><span class="dot blue" aria-hidden="true"></span>予約の流れ</h2>
         <ol class="steps">
           <li><span class="num n1" aria-hidden="true">1</span><p>上のカレンダーの○から、希望の日時を選ぶ</p></li>
-          <li><span class="num n2" aria-hidden="true">2</span><p>下のフォームに、お名前と希望の日時を入力して送信する（LINEでのご連絡でも大丈夫です）</p></li>
+          <li><span class="num n2" aria-hidden="true">2</span><p>下のフォームにお名前を入れて送信する（選んだ日時が自動で入ります。LINEでのご連絡でも大丈夫です）</p></li>
           <li><span class="num n3" aria-hidden="true">3</span><p>空き状況を確認して、LINEで確定の連絡をします</p></li>
         </ol>
       </section>
 
       <section class="card form-card" id="request-form" aria-labelledby="form-heading">
         <h2 id="form-heading"><span class="dot" aria-hidden="true" style="background: var(--pink);"></span>予約リクエストフォーム</h2>
-        <p class="form-lead">このページのまま入力して送信できます。カレンダーで選んだ日時を、フォームの第1希望に入れてください。送信した時点では、まだ予約は確定していません。</p>
-        <div class="form-frame-wrap">
-          <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/viewform?embedded=true" title="ネイル予約リクエストフォーム" loading="lazy">読み込んでいます…</iframe>
+        <p class="form-lead">カレンダーで日時を選ぶと、第1希望に自動で入ります。あとはお名前を入れて送信するだけです。送信した時点では、まだ予約は確定していません。</p>
+        <form id="req-form" action="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/formResponse" method="post" target="gf-frame">
+          <div class="field">
+            <label for="f-name">お名前<span class="req">必須</span></label>
+            <input id="f-name" name="entry.647368827" type="text" required autocomplete="name" placeholder="例）やまだ はなこ" />
+          </div>
+          <div class="field">
+            <label for="f-first">第1希望の日時<span class="req">必須</span></label>
+            <input id="f-first" name="entry.1141686605" type="text" required placeholder="例）12月5日（金）10:00〜12:00" />
+            <p class="field-hint">上のカレンダーで○を選ぶと、ここに自動で入ります。手入力でも大丈夫です。</p>
+          </div>
+          <div class="field">
+            <label for="f-second">第2希望の日時</label>
+            <input id="f-second" name="entry.717002499" type="text" placeholder="例）12月6日（土）13:00〜15:00" />
+          </div>
+          <div class="field">
+            <label for="f-note">ご要望・相談など</label>
+            <textarea id="f-note" name="entry.1280506053" rows="3" placeholder="デザインの希望などがあればどうぞ"></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn">この内容でリクエストを送る</button>
+          <p class="submit-note">送信しても、まだ予約は確定しません。確認してLINEでご連絡します。</p>
+        </form>
+        <div class="form-success" id="form-success" hidden>
+          <p class="success-title">リクエストを送信しました</p>
+          <p class="success-when" id="success-when"></p>
+          <p>ありがとうございます。空き状況を確認して、LINEで確定のご連絡をしますので、少しお待ちください。</p>
         </div>
-        <p class="form-fallback">フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/viewform" target="_blank" rel="noopener">こちらから開いて</a>入力してください。</p>
+        <iframe name="gf-frame" id="gf-frame" title="送信処理用" style="display:none" aria-hidden="true"></iframe>
+        <p class="form-fallback">うまく送れない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/viewform" target="_blank" rel="noopener">こちらのフォーム</a>から入力してください。LINEでのご連絡でも大丈夫です。</p>
       </section>
 
       <div class="wait-note">
@@ -494,7 +592,7 @@
       <div class="cta-area">
         <p class="sel-box" id="sel-box" aria-live="polite">
           選択中：<span class="sel-when" id="sel-when"></span>
-          <span class="sel-sub">フォームの第1希望に、この日時を入力してください。</span>
+          <span class="sel-sub">下のフォームの「第1希望の日時」に自動で入っています。あとはお名前を入れて送信するだけです。</span>
         </p>
         <a class="cta" href="#request-form">💅 予約リクエストフォームへ進む</a>
         <p class="cta-note">上のフォームからリクエストを送ってください。LINEでのご連絡でも大丈夫です。<br />送信後は、確認のうえご連絡しますので、少々お待ちください。</p>
@@ -594,6 +692,8 @@
         var nextBtn = document.getElementById("next-week");
         var selBox = document.getElementById("sel-box");
         var selWhen = document.getElementById("sel-when");
+        var firstInput = document.getElementById("f-first");
+        var autoFill = ""; // カレンダー選択で自動入力した第1希望の文字列
         var currentWeek = 0;
         var selected = null; // { key: "11/22 660", when: "…" }
 
@@ -641,6 +741,7 @@
                 btn.setAttribute("aria-label", labelText + " 予約できます");
                 btn.setAttribute("data-key", slotKey);
                 btn.setAttribute("data-when", whenText);
+                btn.setAttribute("data-fill", day.full + "（" + day.dow + (day.hol ? "・祝" : "") + "）" + timeText + "〜" + fmt(t + DURATION));
                 var pressed = selected && selected.key === slotKey;
                 btn.setAttribute("aria-pressed", pressed ? "true" : "false");
                 if (pressed) btn.classList.add("selected");
@@ -651,10 +752,22 @@
                     selected = null;
                     selBox.classList.remove("show");
                     selWhen.textContent = "";
+                    // 選択解除：自動入力した分だけを取り消す（手入力は残す）
+                    if (firstInput && autoFill && firstInput.value === autoFill) {
+                      firstInput.value = "";
+                      firstInput.classList.remove("filled");
+                    }
+                    autoFill = "";
                   } else {
                     selected = { key: k, when: this.getAttribute("data-when") };
                     selWhen.textContent = selected.when + "（約2時間）";
                     selBox.classList.add("show");
+                    // 選んだ日時をフォームの「第1希望」に自動入力する
+                    autoFill = this.getAttribute("data-fill");
+                    if (firstInput && autoFill) {
+                      firstInput.value = autoFill;
+                      firstInput.classList.add("filled");
+                    }
                   }
                   var btns = container.querySelectorAll("button.slot");
                   for (var j = 0; j < btns.length; j++) {
@@ -691,6 +804,44 @@
         nextBtn.addEventListener("click", function () {
           if (currentWeek < NUM_WEEKS - 1) renderWeek(currentWeek + 1);
         });
+
+        // 第1希望を手で書き換えたら、自動入力の見た目を外す
+        if (firstInput) {
+          firstInput.addEventListener("input", function () {
+            if (firstInput.value !== autoFill) firstInput.classList.remove("filled");
+          });
+        }
+
+        // フォーム送信：今までと同じGoogleフォームへ送り、完了したらページ内でお知らせする
+        var reqForm = document.getElementById("req-form");
+        var gfFrame = document.getElementById("gf-frame");
+        var successBox = document.getElementById("form-success");
+        var successWhen = document.getElementById("success-when");
+        var submitBtn = document.getElementById("submit-btn");
+        var submitted = false;
+        if (reqForm && gfFrame) {
+          reqForm.addEventListener("submit", function () {
+            submitted = true;
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "送信しています…";
+            }
+          });
+          gfFrame.addEventListener("load", function () {
+            if (!submitted) return; // 初回読み込み（空ページ）は無視
+            submitted = false;
+            if (successWhen) {
+              successWhen.textContent = firstInput && firstInput.value
+                ? "第1希望：" + firstInput.value
+                : "";
+            }
+            reqForm.hidden = true;
+            if (successBox) {
+              successBox.hidden = false;
+              successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+        }
 
         renderWeek(0);
       })();
