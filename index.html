@@ -369,6 +369,34 @@
         font-size: 0.85rem;
         color: var(--ink-soft);
       }
+      /* ---------- Request form (embedded) ---------- */
+      #request-form { scroll-margin-top: 16px; }
+      .form-card { padding: 22px 16px 20px; }
+      .form-card h2 { margin-left: 4px; margin-right: 4px; }
+      .form-lead {
+        margin: 0 4px 14px;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+      .form-frame-wrap {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .form-frame {
+        display: block;
+        width: 100%;
+        height: 1080px;
+        border: 0;
+      }
+      .form-fallback {
+        margin: 12px 4px 0;
+        font-size: 0.88rem;
+        text-align: center;
+        color: var(--ink-soft);
+      }
+      .form-fallback a { color: var(--blue-deep); font-weight: 700; }
       /* ---------- Footer ---------- */
       footer {
         margin-top: 34px;
@@ -444,9 +472,18 @@
         <h2 id="flow-heading"><span class="dot blue" aria-hidden="true"></span>予約の流れ</h2>
         <ol class="steps">
           <li><span class="num n1" aria-hidden="true">1</span><p>上のカレンダーの○から、希望の日時を選ぶ</p></li>
-          <li><span class="num n2" aria-hidden="true">2</span><p>LINEで希望の日時を送る</p></li>
+          <li><span class="num n2" aria-hidden="true">2</span><p>下のフォームに、お名前と希望の日時を入力して送信する（LINEでのご連絡でも大丈夫です）</p></li>
           <li><span class="num n3" aria-hidden="true">3</span><p>空き状況を確認して、LINEで確定の連絡をします</p></li>
         </ol>
+      </section>
+
+      <section class="card form-card" id="request-form" aria-labelledby="form-heading">
+        <h2 id="form-heading"><span class="dot" aria-hidden="true" style="background: var(--pink);"></span>予約リクエストフォーム</h2>
+        <p class="form-lead">このページのまま入力して送信できます。カレンダーで選んだ日時を、フォームの第1希望に入れてください。送信した時点では、まだ予約は確定していません。</p>
+        <div class="form-frame-wrap">
+          <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/viewform?embedded=true" title="ネイル予約リクエストフォーム" loading="lazy">読み込んでいます…</iframe>
+        </div>
+        <p class="form-fallback">フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScoDNbI9IvMtdEwX1P8jWKXY0qfYyYi9ByqqdlYT4Pl7zD11Q/viewform" target="_blank" rel="noopener">こちらから開いて</a>入力してください。</p>
       </section>
 
       <div class="wait-note">
@@ -457,10 +494,10 @@
       <div class="cta-area">
         <p class="sel-box" id="sel-box" aria-live="polite">
           選択中：<span class="sel-when" id="sel-when"></span>
-          <span class="sel-sub">LINEでも、同じ日時をお知らせください。</span>
+          <span class="sel-sub">フォームの第1希望に、この日時を入力してください。</span>
         </p>
-        <p class="cta">💅 ご予約はLINEでご連絡ください</p>
-        <p class="cta-note">上のカレンダーで空き時間を確認して、希望の日時をLINEで送ってください。<br />送信後は、確認のうえご連絡しますので、少々お待ちください。</p>
+        <a class="cta" href="#request-form">💅 予約リクエストフォームへ進む</a>
+        <p class="cta-note">上のフォームからリクエストを送ってください。LINEでのご連絡でも大丈夫です。<br />送信後は、確認のうえご連絡しますので、少々お待ちください。</p>
       </div>
 
       <footer>
