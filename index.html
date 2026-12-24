@@ -516,7 +516,7 @@
 
       <section class="card" aria-labelledby="slots-heading">
         <h2 id="slots-heading"><span class="dot" aria-hidden="true"></span>現在の空き時間</h2>
-        <p class="asof">※ 2026年12月23日時点のご案内です</p>
+        <p class="asof">※ 2026年12月24日時点のご案内です</p>
         <p class="asof"><strong>12月25日〜1月4日は年末年始休業です</strong></p>
         <p class="legend">
           <span><span class="lg-open">○</span> 予約できる開始時間</span>
@@ -611,7 +611,6 @@
         // ○ = 施術（約120分）が空き時間内に収まる開始時間
         var DURATION = 120;
         var AVAIL = {
-          "12/23": [[1320, 1380]],
           "12/24": [],
           "12/25": [],
           "12/26": [],
@@ -632,8 +631,8 @@
         };
         var HOLIDAYS = { "1/1": true }; // 1月1日 元日
         var DOW = ["日", "月", "火", "水", "木", "金", "土"];
-        var START = new Date(2026, 11, 23); // 12月23日（水）から2027年1月9日（土）まで
-        var NUM_DAYS = 18;
+        var START = new Date(2026, 11, 24); // 12月24日（木）から2027年1月9日（土）まで
+        var NUM_DAYS = 17;
         var NUM_WEEKS = Math.ceil(NUM_DAYS / 7);
         var OPEN_HOLIDAY = [600, 1350]; // 休日の受付：10:00〜22:30開始
         var OPEN_WEEKDAY = [1200, 1350]; // 平日の受付：20:00〜22:30開始
